@@ -1,0 +1,242 @@
+Es hora de que pongas en práctica todo lo aprendido. �� 
+Este apartado tiene el objetivo de ayudarte a seguir potenciando tus habilidades, por lo que a continuación encontrarás diferentes desafíos que podrás resolver de forma independiente y a tu ritmo. 
+Más adelante conseguirás las resoluciones para que valides tus respuestas y puedas monitorear tu progreso. �� 
+¡Manos a la obra! 
+1. Introducción �� 
+En este ejercicio, trabajarás con el consumo de APIs utilizando JavaScript, una de las habilidades más importantes en el desarrollo web moderno. El desafío te permitirá entender las diferencias entre APIs del navegador y APIs de terceros, así como cómo obtener y procesar datos utilizando dos de las principales tecnologías para hacer solicitudes HTTP: XMLHttpRequest (XHR) y Fetch API. Además, aprenderás cómo manejar las respuestas de una API y cómo trabajar con ellas en tu aplicación. 
+A lo largo de este ejercicio, aprenderás a: 
+● Realizar peticiones a una API desde JavaScript. 
+● Usar las APIs de XHR y Fetch. 
+● Comprender cómo se obtiene y procesa la información de una API de terceros. 
+● Conectar tu aplicación a una API externa con una API-Key. 2. Desafío �� 
+Vamos a crear una pequeña aplicación que consuma datos de una API de terceros y muestre la información en una página web. Para este ejercicio, utilizaremos la API pública de OpenWeatherMap para obtener el clima de una ciudad. 
+> Conectar a la API de OpenWeatherMap: 
+Regístrate en OpenWeatherMap para obtener una API-Key gratuita. 
+La API de OpenWeatherMap tiene un plan gratuito que te permite realizar un número limitado de solicitudes diarias, lo cual es suficiente para fines 
+1
+
+educativos y pequeños proyectos. 
+Crea un archivo HTML y un archivo JS. En el archivo HTML, incluye un formulario para ingresar una ciudad y un botón para consultar el clima. También, agrega un área para mostrar la respuesta de la API (temperatura, descripción del clima, etc.). 
+HTML (estructura básica): 
+<html> 
+<body> 
+<h1>Consulta el Clima</h1> 
+<input type="text" id="city" placeholder="Ingresa la ciudad" /> <button onclick="getWeather()">Obtener Clima</button> <div id="weatherResult"></div> 
+</body> 
+</html> 
+> Realizar la solicitud con Fetch: 
+Utiliza Fetch API para obtener los datos de la API de OpenWeatherMap cuando se haga clic en el botón. La URL de la API debe ser construida con la ciudad ingresada y tu API-Key. 
+Ejemplo de URL de la API (con tu clave): 
+https://api.openweathermap.org/data/2.5/weather?q=city_name&ap pid=your_api_key&units=metric 
+JS (realizando la solicitud Fetch): 
+function getWeather() { 
+const city = document.getElementById("city").value; 
+const apiKey = "your_api_key"; // Reemplaza con tu clave 
+const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid =${apiKey}&units=metric`; 
+2
+
+fetch(url) 
+.then(response => response.json()) 
+.then(data => { 
+const weatherDescription = data.weather[0].description; 
+const temperature = data.main.temp; 
+document.getElementById("weatherResult").innerHTML = `El clima en ${city} es: ${weatherDescription} con una temperatura de ${temperature}°C.`; 
+}) 
+.catch(error => { 
+document.getElementById("weatherResult").innerHTML = "No se pudo obtener el clima. Intenta de nuevo."; 
+}); 
+} 
+>Realizar la solicitud con XHR (opcional): 
+Crea una función alternativa utilizando XMLHttpRequest (XHR) para realizar la misma solicitud. 
+function getWeatherXHR() { 
+const city = document.getElementById("city").value; 
+const apiKey = "your_api_key"; // Reemplaza con tu clave 
+const url = 
+`https://api.openweathermap.org/data/2.5/weather?q=${city}& appid=${apiKey}&units=metric`; 
+const xhr = new XMLHttpRequest(); 
+xhr.open("GET", url, true); 
+xhr.onload = function () { 
+if (xhr.status === 200) { 
+3
+
+const data = JSON.parse(xhr.responseText); 
+const weatherDescription = 
+data.weather[0].description; 
+const temperature = data.main.temp; 
+document.getElementById("weatherResult").innerHTML = `El clima en ${city} es: ${weatherDescription} con una temperatura de ${temperature}°C.`; 
+} else { 
+document.getElementById("weatherResult").innerHTML = "No se pudo obtener el clima. Intenta de nuevo."; 
+} 
+}; 
+xhr.onerror = function () { 
+document.getElementById("weatherResult").innerHTML 
+= "Error al conectar con el servidor."; 
+}; 
+xhr.send(); 
+} 
+> Procesamiento de la respuesta: 
+Una vez que recibas la respuesta de la API, procesa los datos relevantes como la temperatura y la descripción del clima y muéstralos en la interfaz de usuario. 
+3. ¿Dónde se lleva a cabo? ‍ 
+Deberás realizar este desafío en un archivo .html que incluya tu código JavaScript. Usa cualquier editor de texto, como Visual Studio Code o Sublime Text, o incluso el editor de tu preferencia. 
+4. Tiempo de dedicación ⌛ 
+4
+
+Este ejercicio debería tomar alrededor de 1 hora. Si te sientes cómodo con el proceso, puedes realizarlo en menos tiempo, pero asegúrate de comprender cada paso y el uso de las herramientas. 
+5. Recursos️ 
+Documentación de Fetch API 
+Documentación de XMLHttpRequest (XHR) 
+OpenWeatherMap API 
+6. Plus ➕ 
+Si ya tienes experiencia y deseas agregar algo más al ejercicio, puedes intentar: 
+● Mejorar la UI: Agregar más detalles sobre el clima, como el viento, humedad o la ciudad completa. 
+● Manejo de errores avanzado: Agregar validación para cuando el usuario no ingresa una ciudad válida o la ciudad no se encuentra. 
+● Usar promesas y async/await: Si quieres profundizar más, puedes reescribir el código utilizando promesas o async/await para la solicitud Fetch. 
+7. ⚠️Condición 
+Esta práctica o ejercitación no requiere ser entregada y/o evaluada por el mentor. No obstante puedes compartir tus resultados con el resto de los bootcampers y construir conocimiento en conjunto. 
+¡Éxitos en el desafío!�� 
+5
+
+Resolución del desafío�� 
+1. HTML (estructura básica) 
+Este es el archivo HTML que proporciona la estructura básica con un campo de entrada para la ciudad, un botón para obtener los datos y un área donde mostrar los resultados. 
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Consulta Clima</title> 
+</head> 
+<body> 
+<h1>Consulta el Clima</h1> 
+<input type="text" id="city" placeholder="Ingresa la ciudad"> 
+<button onclick="getWeather()">Obtener Clima</button> 
+<div id="weatherResult"></div> 
+<script src="weather.js"></script> 
+</body> 
+</html> 
+2. JavaScript con Fetch API 
+A continuación, el código JavaScript que usa la API Fetch para obtener la información del clima. 
+// Archivo: weather.js 
+function getWeather() { 
+const city = document.getElementById("city").value; 
+6
+
+const apiKey = "tu_api_key"; // Reemplaza con tu clave de API 
+const url = 
+`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units =metric`; 
+fetch(url) 
+.then(response => response.json()) // Convierte la respuesta a formato JSON .then(data => { 
+// Procesa los datos obtenidos de la API 
+const weatherDescription = data.weather[0].description; 
+const temperature = data.main.temp; 
+const humidity = data.main.humidity; 
+document.getElementById("weatherResult").innerHTML = `El clima en ${city} es: ${weatherDescription} con una temperatura de ${temperature}°C y humedad del ${humidity}%.`; 
+}) 
+.catch(error => { 
+// Muestra error en caso de problemas con la API o la solicitud 
+document.getElementById("weatherResult").innerHTML = "No se pudo obtener el clima. Intenta de nuevo."; 
+}); 
+} 
+● Explicación: 
+○ fetch(url): Realiza la solicitud GET a la API de OpenWeatherMap usando la URL construida con la ciudad y la API-Key. 
+○ response.json(): Convierte la respuesta a formato JSON para poder acceder a los datos de la API. 
+○ then(): Procesa los datos recibidos y actualiza el contenido del div con la información del clima. 
+○ catch(): Captura errores de red o problemas con la solicitud. 3. JavaScript con XMLHttpRequest (XHR) 
+Aquí está el código JavaScript usando XMLHttpRequest (XHR) para realizar la 7
+
+misma solicitud. 
+// Archivo: weather.js 
+function getWeatherXHR() { 
+const city = document.getElementById("city").value; 
+const apiKey = "tu_api_key"; // Reemplaza con tu clave de API 
+const url = 
+`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units =metric`; 
+const xhr = new XMLHttpRequest(); 
+xhr.open("GET", url, true); 
+xhr.onload = function () { 
+if (xhr.status === 200) { 
+const data = JSON.parse(xhr.responseText); // Convierte la respuesta a formato JSON 
+const weatherDescription = data.weather[0].description; 
+const temperature = data.main.temp; 
+const humidity = data.main.humidity; 
+document.getElementById("weatherResult").innerHTML = `El clima en ${city} es: ${weatherDescription} con una temperatura de ${temperature}°C y humedad del ${humidity}%.`; 
+} else { 
+document.getElementById("weatherResult").innerHTML = "No se pudo obtener el clima. Intenta de nuevo."; 
+} 
+}; 
+xhr.onerror = function () { 
+document.getElementById("weatherResult").innerHTML = "Error al conectar con el servidor."; 
+}; 
+xhr.send(); 
+8
+
+} 
+● Explicación: 
+○ XMLHttpRequest: Crea una nueva instancia de XHR para realizar solicitudes HTTP. 
+○ xhr.open(): Inicializa la solicitud con el método GET y la URL de la API. 
+○ xhr.onload(): Si la respuesta tiene un código de estado 200 (OK), convierte la respuesta a JSON y procesa los datos. 
+○ xhr.onerror(): Maneja los errores de la red o de la solicitud. 
+4. Procesamiento de la respuesta 
+En ambos casos (con Fetch y XHR), el procesamiento de la respuesta es el mismo. Extraemos la descripción del clima, la temperatura y la humedad de los datos JSON proporcionados por la API y los mostramos en el HTML. 
+Resúmenes del código: 
+1. HTML: Contiene un formulario para ingresar la ciudad y un espacio para mostrar el resultado. 
+2. JavaScript (Fetch y XHR): Realiza una solicitud a la API y maneja la respuesta, mostrando el clima de la ciudad en la página. 
+5. ¿Es la API de OpenWeatherMap gratuita? 
+Sí, OpenWeatherMap ofrece una API gratuita que permite realizar hasta 60 solicitudes por minuto en su plan gratuito. Esto es adecuado para proyectos pequeños o para propósitos educativos. Sin embargo, si planeas hacer un uso más intensivo o necesitas acceso a funcionalidades premium, como pronósticos más detallados o datos históricos, necesitarás optar por sus planes pagos.
+
+Versión ordenada del ejercicio (secuencia recomendada)
+
+1. Preparación
+1.1. Regístrate en OpenWeatherMap y obtén tu API-Key.
+1.2. Crea un proyecto con:
+   - index.html
+   - weather.js
+
+2. Estructura HTML básica
+2.1. Crea un formulario simple en index.html:
+   - input#city para la ciudad
+   - botón para disparar la consulta (onclick="getWeather()")
+   - div#weatherResult para mostrar resultados
+
+3. Construir la URL de la API
+3.1. Lee el valor de city desde el input.
+3.2. Construye la URL:
+   https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric
+
+4. Implementación con Fetch (requerido)
+4.1. En weather.js crea función getWeather():
+   - lee city y API_KEY
+   - fetch(url)
+   - response.json()
+   - extrae: data.weather[0].description, data.main.temp, data.main.humidity
+   - actualiza #weatherResult con información legible
+   - maneja errores con .catch() mostrando mensaje al usuario
+
+5. Implementación con XHR (opcional)
+5.1. Crea getWeatherXHR() que use XMLHttpRequest:
+   - open GET, onload verifica status === 200
+   - JSON.parse(xhr.responseText)
+   - mostrar datos o mensaje de error
+   - onerror muestra error de conexión
+
+6. Mejora y manejo de errores
+6.1. Validación: avisar si input vacío antes de hacer la petición.
+6.2. Manejar respuestas no encontradas (e.g., ciudad inválida) y mostrar mensajes claros.
+6.3. Mostrar un estado de carga mientras se consulta la API.
+
+7. Reescritura con Promesas / async-await (plus)
+7.1. Opcional: convertir fetch en función que retorne una Promise.
+7.2. Crear función async getWeatherAsync() usando await y try/catch para manejar errores.
+
+8. Plus (opcional)
+8.1. Añadir más datos: viento, coordenadas, icono del clima.
+8.2. Realizar múltiples consultas y mostrarlas en una lista.
+8.3. Usar Promise.all() para varias peticiones simultáneas.
+
+9. Dónde y cuánto tiempo
+9.1. Trabaja en Visual Studio Code u otro editor.
+9.2. Tiempo estimado: ~1 hora (Fetch); extras opcionales aumentan tiempo.
+
+10. Nota final
+10.1. La práctica es autoevaluativa; puedes compartir resultados con compañeros.
+10.2. Asegúrate de no exponer públicamente tu API-Key en repositorios públicos.
+

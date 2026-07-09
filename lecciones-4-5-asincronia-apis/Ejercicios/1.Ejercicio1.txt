@@ -1,0 +1,75 @@
+¡Manos a la obra!
+
+1. Introducción
+En este ejercicio trabajarás con las técnicas de programación asíncrona en JavaScript. Explorarás cómo manejar código que no se ejecuta de forma secuencial (bloqueante), sino en paralelo o diferido, usando callbacks, promesas y async/await.
+Conceptos clave:
+- Callbacks asíncronos: funciones que se pasan como parámetros para ejecutarse después de una operación asincrónica.
+- Promesas (Promises): manejo de operaciones asincrónicas con `.then()` y `.catch()`.
+- Async/Await: sintaxis moderna para manejar promesas de forma más legible.
+
+Al completar este desafío, tendrás una comprensión clara de cómo trabajar con tareas asincrónicas y mejorar la gestión de estas tareas en tu código.
+
+2. Desafío
+Tu tarea es crear una pequeña aplicación que simule la consulta de datos a un servidor. La aplicación deberá simular la llegada de la información después de un retraso utilizando las tres técnicas: callbacks, promesas y async/await.
+
+Pasos a seguir:
+
+1. Simular una consulta de datos con setTimeout (callback)
+   - Crea una función `getUserData(callback)` que simule una consulta a un servidor.
+   - Usa `setTimeout` para esperar 2 segundos antes de invocar el callback con los datos del usuario.
+   - Usa un objeto de ejemplo como `{ name: "Juan", age: 30 }`.
+   - Al invocar la función, imprime los datos del usuario en la consola.
+
+2. Convertir la función anterior a una promesa
+   - Crea una función `getUserDataPromise()`.
+   - Convierte la lógica anterior en una promesa.
+   - Usa `resolve()` para pasar los datos cuando la promesa se resuelva.
+   - La promesa debe resolverse después de 2 segundos, simulando la espera por datos.
+   - Maneja la respuesta exitosa con `.then()` y los errores con `.catch()`.
+
+3. Usar Async/Await con la función promesa
+   - Crea una función asíncrona `getUserDataAsync()`.
+   - Usa `await getUserDataPromise()` para esperar la resolución de la promesa.
+   - Imprime los datos del usuario en la consola.
+   - Maneja los errores con `try/catch`.
+
+3. ¿Dónde se lleva a cabo?
+Debes realizar este desafío en un archivo `.html` con su correspondiente archivo `.js`. Usa un editor de código como Visual Studio Code o cualquier editor de texto que prefieras.
+
+4. Tiempo de dedicación
+Este ejercicio puede tomar entre 1 y 2 horas dependiendo de tu familiaridad con las técnicas de JavaScript asíncrono.
+
+5. Recursos
+- Documentación de Callbacks en JavaScript.
+- Documentación de Promesas en JavaScript.
+- Documentación de Async/Await en JavaScript.
+
+6. Plus
+Si ya tienes experiencia con las técnicas anteriores, intenta agregar lo siguiente:
+- Simular múltiples consultas de datos: pide diferentes datos de usuarios (por ejemplo, más objetos con nombre y edad) y organízalos en un arreglo con las tres técnicas.
+- Simular un error en las promesas: haz que la promesa se rechace después de 2 segundos con un mensaje de error y maneja el rechazo correctamente.
+- Añadir más consultas asincrónicas: imagina que obtienes datos de diferentes usuarios de forma asincrónica (por ejemplo, 3 usuarios) y espera la resolución de todas las consultas usando `Promise.all()`.
+
+7. Condición
+Esta práctica o ejercitación no requiere ser entregada y/o evaluada por el mentor. No obstante, puedes compartir tus resultados con el resto de los bootcampers y construir conocimiento en conjunto.
+¡Éxitos en el desafío! 🎉
+
+Orden de ejecución recomendado:
+1. Crear un archivo HTML y su archivo JS asociado.
+2. Implementar `getUserData(callback)`:
+   - usar `setTimeout` con 2 segundos.
+   - al terminar, invocar el callback con datos del usuario.
+   - imprimir los datos en consola.
+3. Crear `getUserDataPromise()`:
+   - devolver una promesa.
+   - resolver con los datos después de 2 segundos.
+   - manejar con `.then()` y `.catch()`.
+4. Crear `getUserDataAsync()`:
+   - función `async`.
+   - usar `await getUserDataPromise()`.
+   - imprimir datos en consola.
+   - manejar errores con `try/catch`.
+5. Plus (opcional):
+   - simular múltiples consultas y organizar resultados en un arreglo.
+   - simular un error en la promesa y manejar el rechazo.
+   - combinar varias consultas con `Promise.all()`.
